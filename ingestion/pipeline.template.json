@@ -1,0 +1,44 @@
+{
+  "name": "CopilotMetricsDaily",
+  "properties": {
+    "description": "Unbound authoring template only. Bind actual notebook/workspace IDs after deployment approval. Schedule daily at 06:00 UTC, maximum one concurrent run.",
+    "concurrency": 1,
+    "parameters": {
+      "start_day": { "type": "string", "defaultValue": "" },
+      "end_day": { "type": "string", "defaultValue": "" },
+      "config_resource": { "type": "string", "defaultValue": "config.json" }
+    },
+    "activities": [
+      {
+        "name": "IngestCopilotMetadata",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureInput": true,
+          "secureOutput": true
+        },
+        "typeProperties": {
+          "notebookId": "",
+          "workspaceId": "",
+          "parameters": {
+            "start_day": {
+              "value": { "value": "@pipeline().parameters.start_day", "type": "Expression" },
+              "type": "string"
+            },
+            "end_day": {
+              "value": { "value": "@pipeline().parameters.end_day", "type": "Expression" },
+              "type": "string"
+            },
+            "config_resource": {
+              "value": { "value": "@pipeline().parameters.config_resource", "type": "Expression" },
+              "type": "string"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

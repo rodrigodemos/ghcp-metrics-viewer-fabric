@@ -1,0 +1,38 @@
+id: copilot-metrics-fabric
+name: Copilot Metrics Fabric
+version: 1.0.0
+description: Metadata-only Copilot usage and honest AI cost attribution
+services:
+  auth:
+    enabled: true
+    allowedRedirectUris:
+      - http://localhost:5173
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    password:
+      enabled: false
+  data:
+    enabled: false
+    path: packages/data
+  staticHosting:
+    enabled: true
+    path: packages/frontend
+    buildCommand: npm run build
+    folder: dist
+    indexDocument: index.html
+    assetAccess: protected
+  functions:
+    enabled: true
+    path: packages/functions
+    auth:
+      type: application
+    buildCommand: npm run build
+secrets:
+  - name: ADMIN_SUBJECT_IDS
+    description: JSON array of approved Rayfin administrator subject IDs
+  - name: CONTROL_SQL_SERVER
+    description: Actual Fabric SQL Database serverFqdn discovered during deployment setup
+  - name: CONTROL_SQL_DATABASE
+    description: Actual Fabric SQL Database databaseName
+connectors: []

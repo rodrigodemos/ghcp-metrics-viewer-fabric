@@ -1,0 +1,13 @@
+{
+  "name": "@metrics/data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./analytics": "./src/analytics.ts", "./controls": "./src/controls.ts", "./schema": "./src/schema.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": {
+    "@microsoft/rayfin-core": "2.0.0",
+    "@microsoft/rayfin-connectors": "2.0.0",
+    "@microsoft/rayfin-connector-fabric-graphql": "2.0.0"
+  }
+}

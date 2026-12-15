@@ -1,0 +1,2 @@
+{"day":"2026-01-01","enterprise_id":"synthetic","user_id":1001,"user_login":"synthetic-alex","user_initiated_interaction_count":20,"code_generation_activity_count":12,"loc_added_sum":100,"totals_by_model_feature":[{"model":"synthetic-model","feature":"chat","user_initiated_interaction_count":20}]}
+{"day":"2026-01-01","enterprise_id":"synthetic","user_id":1002,"user_login":"synthetic-blair","user_initiated_interaction_count":10,"code_generation_activity_count":8,"loc_added_sum":50}

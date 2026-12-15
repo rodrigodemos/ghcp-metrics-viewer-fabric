@@ -1,0 +1,28 @@
+{
+  "configured": false,
+  "single_pipeline_reviewed": false,
+  "workspace_id": "",
+  "notebook_id": "",
+  "enterprise": "",
+  "app_id": "",
+  "installation_id": "",
+  "key_vault_url": "",
+  "app_private_key_secret": "",
+  "control_sql_jdbc_url": "",
+  "download_hosts": [],
+  "credit_unit_types": ["credits"],
+  "max_billing_users": 10000,
+  "max_days_per_run": 31,
+  "reconcile_latest_28": false,
+  "invoice_reconciliation_enabled": false,
+  "invoice_approval_ids": [],
+  "billing_detail": {
+    "enabled": false,
+    "reviewed_disjoint": false,
+    "review_reference": "",
+    "organizations": [],
+    "cost_center_ids": [],
+    "joint_filters_reviewed": false,
+    "max_queries_per_day": 20000
+  }
+}
