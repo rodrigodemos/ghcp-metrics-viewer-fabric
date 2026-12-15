@@ -1,0 +1,24 @@
+{
+  "name": "copilot-metrics-fabric",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "npm run typecheck && npm run build --workspace @metrics/frontend && npm run build --workspace @metrics/functions",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "validate": "node tools/validate.mjs",
+    "verify:binding": "node tools/verify-binding.mjs",
+    "preview:synthetic": "npm run preview:synthetic --workspace @metrics/frontend",
+    "rayfin": "rayfin"
+  },
+  "devDependencies": {
+    "@microsoft/rayfin-cli": "2.0.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4",
+    "yaml": "2.8.2",
+    "@types/node": "24.10.1"
+  }
+}
